@@ -1,233 +1,158 @@
 # Quiet
 
-Hey I built quiet an app that stops scam calls. The idea is very simple. If your number is not on ’s list the caller cannot reach you.
+Quiet e um aplicativo para Android focado no bloqueio de chamadas indesejadas, spams e golpes por meio do conceito de lista branca (whitelist). A premissa e simples: se o numero que esta ligando nao estiver na sua lista de contatos autorizados, a chamada e interceptada e encerrada sem emitir alertas ou notificacoes.
 
-I grew tired of receiving calls from numbers I had never seen silent calls that pick up my voice and the constant worry of "who is calling me at 10 p.m. On a Tuesday." Therefore I created quiet.
+O projeto e totalmente gratuito, sem anuncios, sem paywall e sem rastreamento de dados.
 
-**Quiet is completely free. No ads, no paywall, no tracking, none of that.** quiet is simply a call blocker that works.
+---
 
-## How it works
+## Como funciona
 
-The concept is very simple: you keep a **whitelist** of people you really want to hear from. Everyone else is silently dropped. No ring, no missed call notification, nothing all. The caller is hung up on. You never even notice the call happened.
+O aplicativo opera com base em uma lista de permissoes configurada pelo usuario. Qualquer numero fora dessa lista e silenciosamente descartado. A chamada e encerrada antes mesmo de o telefone tocar ou gerar notificacoes de chamada perdida.
 
-Think of quiet as a bouncer for your phone.
+### Comportamento da lista vazia
 
-### The " mode" thing
+Caso a lista branca esteja totalmente vazia, todas as chamadas recebidas serao bloqueadas. Excecoes para numeros de emergencia (como 190, 192, 193, 197, 112 e 911) podem ser ativadas nas configuracoes para garantir que chamadas essenciais passem pelo filtro.
 
-If your whitelist is completely empty **every single call gets blocked.** Emergency numbers (190, 192 193 197 112 911) are still allowed if you have that setting on; otherwise nobody gets through. Quiet makes this feel a little funny. It can also be really useful on a bad day when you simply do not want to talk to anyone.
+---
 
-## Features
+## Recursos
 
-**The stuff:**
+### Funcionalidades de bloqueio
 
-- Whitelist‑based blocking. Only the people you want get through.
+* Bloqueio baseado estritamente em lista branca.
+* Bloqueio 100% silencioso a partir do Android 7.0 (sem toque e sem notificacoes).
+* Opcao para bloquear numeros privados ou ocultos.
+* Opcao para bloquear chamadas internacionais.
+* Bloqueio por DDD ou prefixos especificos.
+* Agendamento de Modo Noturno para bloqueio temporario de todas as chamadas.
+* Regra de bypass para chamadas de emergencia (190, 192, 193, 197, 112 e 911).
+* Deteccao de chamadores frequentes (sinalizacao automatica apos 3 ou mais tentativas).
+* Historico local de chamadas interceptadas.
+* Exportacao do historico em formato CSV.
 
-- 100% Silent blocking on Android 7 and above (no ring, no missed call, no notification).
+### Recursos de usabilidade
 
-- Block hidden or private numbers.
+* Importacao de contatos da agenda com um toque.
+* Busca interna na lista branca.
+* Remocao de entradas por gesto de deslize.
+* Suporte a layouts responsivos para smartphones e tablets.
+* Tema escuro integrado.
+* Interface desenvolvida em Material Design 3.
 
-- Block international numbers (optional but handy).
+---
 
-- Block entire area codes (DDDs) that are known for scams.
+## Compatibilidade Android
 
-- Night mode. Automatically block everything during hours you set.
+O comportamento do bloqueio varia de acordo com a versao do sistema operacional devido as evolucoes das APIs nativas do Android:
 
-- Emergency number bypass. 190, 192 193 197 112 911 Always get through.
+| Versao do Android | Comportamento do sistema |
+| --- | --- |
+| Android 5.0 - 6.0 | Utiliza API de reflexao para executar `endCall()`. Pode ocorrer um toque curto antes da queda da chamada. |
+| Android 7.0 - 9.0 | Utiliza `CallScreeningService` nativo. O bloqueio e totalmente silencioso. |
+| Android 10 - 15 | Utiliza a permissao `ROLE_CALL_SCREENING`. O aplicativo gerencia a filtragem em segundo plano sem alterar o discador padrao do dispositivo. |
 
-- Frequent scammer detection. If a number calls you three or more times it gets flagged.
+### Ajustes especificos por fabricante
 
-- Blocked call log so you can see who tried.
+Algumas personalizacoes do Android encerram processos em segundo plano para economizar bateria. Nesses casos, configuracoes adicionais sao recomendadas:
 
-- Export to CSV if you want to file a complaint somewhere.
+* Xiaomi / Redmi / POCO (MIUI/HyperOS): Ativar a opcao "Inicio automatico" nas configuracoes do aplicativo.
+* Huawei (EMUI): Remover o aplicativo da otimizacao de bateria.
+* Oppo / Realme (ColorOS): Permitir a criacao de processos em segundo plano.
+* Samsung (OneUI) e Android Puro (Pixel, Motorola): Nao exigem ajustes adicionais na maioria dos cenarios.
 
-**Quality of life:**
+---
 
-- Import your contact list with one tap.
+## Compilacao e Construcao
 
-- Search your whitelist.
+Para compilar o projeto a partir do codigo-fonte:
 
-- Swipe to delete entries.
+1. Baixe e instale o Android Studio.
+2. Abra a pasta raiz do projeto no ambiente.
+3. Aguarde a sincronizacao das dependencias via Gradle.
+4. Execute a compilacao direta para o dispositivo target.
 
-- Works on phones and tablets.
-
-- Dark theme (it looks pretty good actually).
-
-- Material Design 3.
-
-## Android compatibility
-
-I tested quiet on a bunch of devices. Here is the honest breakdown:
-
-| android version | what happens
-
-|---|---|
-
-| **5.0. 6.0** |. Is hacky. Quiet uses reflection to call `endCall()`. You might hear one ring before it drops. This is not ’s fault; Android simply did not have a proper API yet. |
-
-*7.0. 9.0** | Perfect. Quiet uses `CallScreeningService` directly. Completely silent. |
-
-| **10. 15** Perfect. Quiet uses `ROLE_CALL_SCREENING`. The approach that Truecaller and similar apps use. Your default phone app stays the same; quiet simply filters calls in the background. |
-
-### Manufacturer weirdness
-
-Some Android skins are annoying about background apps. If quiet stops working after a while check these:
-
-- **Xiaomi/Redmi/Poco (MIUI):** enable "auto‑start" in settings or the battery manager will absolutely kill quiet.
-
-- **Huawei (EMUI):** battery optimization, for quiet.
-
-- **Oppo/Realme (ColorOS):** allow background starts.
-
-- **Samsung (OneUI):** works surprisingly.
-
-- **Stock Android (Pixel, Motorola, etc.):** works fine.
-
-## Building it
-
-If you want to compile yourself (which I honestly recommend, because it is open source and you should not trust random APKs):
-
-1. Grab [Android Studio](https://developer.android.com/studio).
-
-2. Open this project folder.
-
-3. Let Gradle do its thing.
-
-4. Hit run.
-
-From the terminal:
+Via linha de comando:
 
 ```bash
-
 ./gradlew assembleDebug
-
 ```
 
-The APK ends up at `app/build/outputs/apk/debug/app-debug.apk`.
+O arquivo binario gerado estara disponivel no diretorio:
+`app/build/outputs/apk/debug/app-debug.apk`
 
-For a release build you will need to set up signing. That is standard Android stuff.
+### Requisitos de ambiente
 
-**Requirements:**
-
-- Android Studio ( stable).
-
-- JDK 17.
-
-- android SDK platform 35 (studio installs this
+* Android Studio (versao estavel mais recente)
+* Java Development Kit (JDK) 17
+* Android SDK Platform 35 (API level 35)
 
 ---
 
-## tech stuff (for the curious)
+## Arquitetura e Tecnologias
 
-- **language:** kotlin
-
-- **minSdk:** 21 (android 5.0. Covers about 99% of devices out there)
-
-- **targetSdk:** 35 (android 15)
-
-- **database:** room (for the whitelist and blocked call log)
-
-- **UI:** material design 3 with viewbinding
-
-- **async:** coroutines
-
-- **architecture:** simple. Activity + viewmodel-ish pattern + room DAOs. Nothing it is a hobby project.
+* Linguagem: Kotlin
+* SDK Minimo: API 21 (Android 5.0)
+* SDK Alvo: API 35 (Android 15)
+* Banco de Dados: Room (armazenamento local da whitelist e do historico de bloqueios)
+* Interface do Usuario: Material Design 3 com ViewBinding
+* Concorrencia: Kotlin Coroutines
+* Padrao Arquitetural: Camadas desacopladas utilizando Activity, ViewModel e DAOs do Room
 
 ---
 
-## project structure
+## Estrutura do Projeto
 
-```
-
+```text
 Quiet/
-
 ├── app/src/main/java/org/floatingskies/quiet/
-
-│   ├── App.kt                          # application class, notification channels
-
-│   ├── MainActivity.kt                 # dashboard with toggle and stats
-
+│   ├── App.kt                       # Classe de aplicacao e canais de notificacao
+│   ├── MainActivity.kt              # Painel principal com controles e metricas
 │   ├── data/
-
-│   │   ├── AppDatabase.kt              # room database setup
-
-│   │   ├── WhitelistDao.kt / Entity.kt # whitelist CRUD
-
-│   │   └── BlockedCallDao.kt / Entity.kt # blocked call log
-
+│   │   ├── AppDatabase.kt           # Configuracao do banco de dados Room
+│   │   ├── WhitelistDao.kt / Entity.kt # Mapeamento e operacoes da lista branca
+│   │   └── BlockedCallDao.kt / Entity.kt # Mapeamento e operacoes do log de bloqueios
 │   ├── service/
-
-│   │   └── CallBlockerService.kt       # the call screening logic
-
+│   │   └── CallBlockerService.kt    # Servico de triagem e bloqueio de chamadas
 │   ├── receiver/
-
-│   │   ├── CallReceiver.kt             # fallback for android 5-6
-
-│   │   └── BootReceiver.kt             # restarts service after reboot
-
+│   │   ├── CallReceiver.kt          # Manipulador legado para Android 5 e 6
+│   │   └── BootReceiver.kt          # Restaurador de servico pos-inicializacao
 │   ├── ui/
-
-│   │   ├── onboarding/                 # first-run permission setup
-
-│   │   ├── whitelist/                  # manage trusted numbers
-
-│   │   ├── blocked/                    # view blocked call history
-
-│   │   ├── settings/                   # all the toggles
-
-│   │   └── dialer/                     # proxy activity for ROLE_CALL_SCREENING
-
+│   │   ├── onboarding/              # Fluxo de solicitacao de permissoes
+│   │   ├── whitelist/               # Interface de gerenciamento da lista branca
+│   │   ├── blocked/                 # Visualizacao do historico de chamadas retidas
+│   │   ├── settings/                # Preferencias e parametros de bloqueio
+│   │   └── dialer/                  # Atividade proxy para ROLE_CALL_SCREENING
 │   └── util/
-
-│       ├── PhoneUtils.kt               # number normalization & comparison
-
-│       ├── PermissionHelper.kt         # permission checking
-
-│       └── PrefsManager.kt             # shared preferences wrapper
-
+│       ├── PhoneUtils.kt            # Normalizacao e validacao de numeros
+│       ├── PermissionHelper.kt      # Verificacao de permissoes em tempo de execucao
+│       └── PrefsManager.kt          # Gerenciador de preferencias locais
 └── app/src/main/res/
-
-├── layout/                         # XML layouts (phone + tablet)
-
-├── values/                         # colors, strings, dimens, styles
-
-├── values-sw600dp/                 # tablet- dimensions
-
-└── values-night/                   # dark theme
-
+    ├── layout/                      # Layouts XML para smartphones e tablets
+    ├── values/                      # Estilos, dimensoes e strings padrao
+    ├── values-sw600dp/              # Dimensoes otimizadas para tablets
+    └── values-night/                # Recursos para o tema escuro
 ```
 
 ---
 
-## troubleshooting
+## Resolucao de Problemas
 
-| problem | fix |
-
-|---|---|
-
-| calls aren't being blocked | on android 10+ make sure you set Quiet as your "call screening app" during onboarding
-
-| the call screening dialog won't show | tap the button on the onboarding screen that says "call filtering app" |
-
-| blocked call still shows as missed | you are probably on android 5-6. Upgrade if you can. On 7+ this does not happen. |
-
-App stops working after a few hours | battery optimization. Go to settings. Exempt Quiet. Also check your manufacturers background restrictions. |
-
-| MIUI keeps killing it settings > apps > Quiet > auto-start > enable. Xiaomi is like this, with everything. |
-
-| My bank can't call me add your banks official number to the whitelist. Check their website for the number. Do not trust numbers from random SMS. |
+| Problema | Causa Provavel | Solucao |
+| --- | --- | --- |
+| Chamadas nao estao sendo bloqueadas | Falta de definicao da funcao padrao no Android 10+ | Definir o Quiet como o aplicativo padrao de filtragem de chamadas no onboarding. |
+| O dialogo de permissao nao e exibido | Permissao do sistema pendente | Selecionar o botao de configuracao na tela de onboarding do app. |
+| Chamadas bloqueadas continuam aparecendo como perdidas | Limitacao da versao do sistema | Esse comportamento ocorre no Android 5 e 6. No Android 7 ou superior as notificacoes sao omitidas. |
+| O aplicativo para de funcionar apos algum tempo | Otimizacao agressiva de bateria do fabricante | Adicionar o Quiet a lista de excecoes de economia de bateria do sistema. |
 
 ---
 
-## Disclaimer
+## Aviso Legal
 
-this is a tool, not a legal shield. Quiet blocks calls based on phone numbers. That is all. If you are dealing with harassment or fraud please also file proper reports with your local authorities. In Brazil that would be Anatel and the civil police.
+O Quiet e uma ferramenta de filtragem numerica local e nao substitui registros nem protecoes policiais. Caso esteja enfrentando tentativas sistematicas de fraude ou assedio, formalize a denuncia junto aos orgaos competentes, como a Anatel e a Policia Civil.
 
 ---
 
-## license
+## Licenca
 
-originally created by arikcloss, fully open source and free. No paywall, no premium tier no unlock pro features button. Quiet is an app I wanted to exist.
-
-feel free to fork Quiet modify Quiet break Quiet fix Quiet, whatever. That is the point.
-
-*if this app saves you from one scam call it was worth building.*
+Projeto originalmente criado por arikcloss, distribuido sob modelo totalmente open-source. O codigo-fonte e livre para modificacao, estudo e redistribuicao.
