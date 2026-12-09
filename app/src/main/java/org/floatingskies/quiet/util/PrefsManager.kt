@@ -43,6 +43,22 @@ class PrefsManager(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING, value).apply()
 
+    var ativado: Boolean
+        get() = prefs.getBoolean(KEY_ATIVADO, false)
+        set(value) = prefs.edit().putBoolean(KEY_ATIVADO, value).apply()
+
+    var codigoAtivacao: String?
+        get() = prefs.getString(KEY_CODIGO_ATIVACAO, null)
+        set(value) = prefs.edit().putString(KEY_CODIGO_ATIVACAO, value).apply()
+
+    var dataAtivacao: Long
+        get() = prefs.getLong(KEY_DATA_ATIVACAO, 0L)
+        set(value) = prefs.edit().putLong(KEY_DATA_ATIVACAO, value).apply()
+
+    var emailAtivacao: String?
+        get() = prefs.getString(KEY_EMAIL_ATIVACAO, null)
+        set(value) = prefs.edit().putString(KEY_EMAIL_ATIVACAO, value).apply()
+
     var primeiroUso: Boolean
         get() = prefs.getBoolean(KEY_PRIMEIRO_USO, true)
         set(value) = prefs.edit().putBoolean(KEY_PRIMEIRO_USO, value).apply()
@@ -104,6 +120,10 @@ class PrefsManager(context: Context) {
         private const val KEY_PROTECAO_PAUSADA_ATE = "protecao_pausada_ate"
         private const val KEY_TEMA = "tema"
         private const val KEY_ONBOARDING = "onboarding_concluido"
+        private const val KEY_ATIVADO = "ativado"
+        private const val KEY_CODIGO_ATIVACAO = "codigo_ativacao"
+        private const val KEY_DATA_ATIVACAO = "data_ativacao"
+        private const val KEY_EMAIL_ATIVACAO = "email_ativacao"
         private const val KEY_PRIMEIRO_USO = "primeiro_uso"
         private const val KEY_BLOQUEAR_INTERNACIONAIS = "bloquear_internacionais"
         private const val KEY_HORARIO_NOTURNO = "horario_noturno_ativo"
