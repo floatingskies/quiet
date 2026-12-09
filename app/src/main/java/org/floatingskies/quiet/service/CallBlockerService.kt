@@ -78,6 +78,13 @@ class CallBlockerService : CallScreeningService() {
         // 2. Emergency bypass (190, 192, 193, 197, 112, 911)
         if (prefs.emergencyBypass && PhoneUtils.isEmergency(telefone)) return false
 
+        // Explicit deny rules take precedence over trusted contacts.
+        val bloqueados = prefs.numerosBloqueados
+            ?.split(",")
+            ?.filter { it.isNotBlank() }
+            .orEmpty()
+        if (bloqueados.any { PhoneUtils.corresponde(telefone, it) }) return true
+
         // 3. Whitelist vazia → bloqueia tudo (exceto emergência já tratada acima)
         val whitelist = App.instance.database.whitelistDao().listarTodos()
         if (whitelist.isEmpty()) return true
@@ -91,8 +98,12 @@ class CallBlockerService : CallScreeningService() {
 
         // 6. Night schedule: block ALL non-whitelist during night hours
         if (prefs.horarioNoturnoAtivo) {
-            val hora = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
-            if (estaNoHorario(hora, prefs.horarioNoturnoInicio, prefs.horarioNoturnoFim)) {
+            val calendario = java.util.Calendar.getInstance()
+            val minutoAtual = calendario.get(java.util.Calendar.HOUR_OF_DAY) * 60 +
+                calendario.get(java.util.Calendar.MINUTE)
+            val inicio = prefs.horarioNoturnoInicio * 60 + prefs.horarioNoturnoInicioMinuto
+            val fim = prefs.horarioNoturnoFim * 60 + prefs.horarioNoturnoFimMinuto
+            if (estaNoHorario(minutoAtual, inicio, fim)) {
                 return true
             }
         }
@@ -109,12 +120,11 @@ class CallBlockerService : CallScreeningService() {
         return true
     }
 
-    private fun estaNoHorario(horaAtual: Int, inicio: Int, fim: Int): Boolean {
+    private fun estaNoHorario(minutoAtual: Int, inicio: Int, fim: Int): Boolean {
         return if (inicio <= fim) {
-            horaAtual in inicio until fim
+            minutoAtual in inicio until fim
         } else {
-            // Crosses midnight, e.g., 22:00 - 07:00
-            horaAtual >= inicio || horaAtual < fim
+            minutoAtual >= inicio || minutoAtual < fim
         }
     }
 

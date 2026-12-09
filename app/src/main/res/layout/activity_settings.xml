@@ -42,6 +42,65 @@
                 android:maxWidth="@dimen/content_max_width"
                 android:layout_gravity="center_horizontal">
 
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/cfg_aparencia"
+                    android:textColor="@color/ciano"
+                    android:textSize="@dimen/text_small"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/spacing_sm" />
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardTema"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_lg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/bg_card"
+                    app:cardCornerRadius="@dimen/corner_radius_card"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/card_padding_horizontal"
+                        android:paddingTop="@dimen/spacing_md"
+                        android:paddingBottom="@dimen/spacing_md">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/cfg_tema"
+                                android:textColor="@color/texto_primario"
+                                android:textSize="@dimen/text_body"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/txtTemaSelecionado"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="@dimen/text_small" />
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="›"
+                            android:textColor="@color/cinza_claro"
+                            android:textSize="24sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- ===== Section: Protection ===== -->
                 <TextView
                     android:layout_width="wrap_content"
@@ -423,6 +482,56 @@
                                 android:textColor="@color/texto_secundario"
                                 android:textSize="@dimen/text_small"
                                 android:layout_marginTop="2dp" />
+                        </LinearLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="›"
+                            android:textColor="@color/cinza_claro"
+                            android:textSize="24sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardNumerosBloqueados"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_lg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@color/bg_card"
+                    app:cardCornerRadius="@dimen/corner_radius_card"
+                    app:cardElevation="2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="@dimen/card_padding_horizontal"
+                        android:paddingTop="@dimen/spacing_md"
+                        android:paddingBottom="@dimen/spacing_md">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/cfg_numeros_bloqueados"
+                                android:textColor="@color/texto_primario"
+                                android:textSize="@dimen/text_body"
+                                android:textStyle="bold" />
+                            <TextView
+                                android:id="@+id/txtNumerosBloqueados"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/texto_secundario"
+                                android:textSize="@dimen/text_small" />
                         </LinearLayout>
                         <TextView
                             android:layout_width="wrap_content"

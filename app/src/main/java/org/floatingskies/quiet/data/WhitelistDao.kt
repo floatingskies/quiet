@@ -20,6 +20,9 @@ interface WhitelistDao {
     @Insert
     suspend fun inserir(whitelist: WhitelistEntity): Long
 
+    @Insert
+    suspend fun inserirTodos(contatos: List<WhitelistEntity>): List<Long>
+
     @Update
     suspend fun atualizar(whitelist: WhitelistEntity)
 

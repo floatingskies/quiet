@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.Quiet" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.Quiet" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/ciano</item>
         <item name="colorPrimaryVariant">@color/ciano_escuro</item>
-        <item name="colorOnPrimary">@color/preto</item>
+        <item name="colorOnPrimary">@color/primary_text</item>
         <item name="colorSecondary">@color/verde</item>
         <item name="colorSecondaryVariant">@color/verde_escuro</item>
-        <item name="colorOnSecondary">@color/preto</item>
+        <item name="colorOnSecondary">@color/primary_text</item>
         <item name="colorError">@color/vermelho</item>
         <item name="colorOnError">@color/white</item>
         <item name="android:colorBackground">@color/bg_tela</item>
         <item name="colorSurface">@color/bg_card</item>
         <item name="colorOnSurface">@color/texto_primario</item>
         <item name="colorOnBackground">@color/texto_primario</item>
-        <item name="android:statusBarColor">@color/preto</item>
-        <item name="android:navigationBarColor">@color/preto</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/bg_tela</item>
+        <item name="android:navigationBarColor">@color/bg_tela</item>
+        <item name="android:windowLightStatusBar">@bool/window_light_status_bar</item>
+        <item name="android:windowLightNavigationBar">@bool/window_light_navigation_bar</item>
         <item name="android:textColorPrimary">@color/texto_primario</item>
         <item name="android:textColorSecondary">@color/texto_secundario</item>
         <item name="android:fontFamily">sans-serif</item>
@@ -29,7 +30,7 @@
 
     <style name="Theme.Quiet.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorPrimary">@color/ciano</item>
-        <item name="colorSurface">@color/cinza_escuro</item>
+        <item name="colorSurface">@color/bg_card</item>
         <item name="colorOnSurface">@color/texto_primario</item>
     </style>
 
@@ -76,7 +77,7 @@
         <item name="android:minHeight">@dimen/touch_target_min</item>
         <item name="cornerRadius">@dimen/corner_radius_button</item>
         <item name="backgroundTint">@color/ciano</item>
-        <item name="android:textColor">@color/preto</item>
+        <item name="android:textColor">@color/primary_text</item>
         <item name="android:paddingStart">@dimen/spacing_lg</item>
         <item name="android:paddingEnd">@dimen/spacing_lg</item>
     </style>

@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import org.floatingskies.quiet.App
@@ -99,9 +100,8 @@ class PaymentActivity : AppCompatActivity() {
 
     private fun confirmarPagamento() {
         val email = binding.edtEmail.text.toString().trim()
-        val comprovante = binding.edtComprovante.text.toString().trim()
 
-        if (email.isBlank() || !email.contains("@")) {
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             Toast.makeText(this, getString(R.string.pag_erro_email), Toast.LENGTH_SHORT).show()
             return
         }

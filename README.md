@@ -4,6 +4,16 @@ Quiet e um aplicativo para Android focado no bloqueio de chamadas indesejadas, s
 
 O projeto e totalmente gratuito, sem anuncios, sem paywall e sem rastreamento de dados.
 
+## Site e downloads
+
+O site oficial do projeto pode ser acessado em [floatingskies.github.io/Quiet](https://floatingskies.github.io/Quiet/). Para ativa-lo, abra **Settings > Pages** no GitHub e escolha a branch `main` e a pasta `/ (root)`.
+
+* **Ultimo APK lancado:** [baixar Quiet-debug.apk](https://github.com/floatingskies/Quiet/releases/latest/download/Quiet-debug.apk).
+* **Compilacoes recentes:** consulte [GitHub Actions](https://github.com/floatingskies/Quiet/actions/workflows/android-apk.yml) e baixe o artefato `Quiet-debug-apk` de uma compilacao bem-sucedida. Os artefatos ficam disponiveis por 30 dias.
+* **Codigo-fonte:** [github.com/floatingskies/Quiet](https://github.com/floatingskies/Quiet).
+
+O workflow gera um APK de depuracao em cada atualizacao da branch principal, pull request ou execucao manual. Ao enviar uma tag como `v1.0.0`, ele tambem publica o APK em um GitHub Release. O arquivo e destinado a testes: como builds de depuracao de execucoes diferentes do CI podem usar assinaturas distintas, talvez seja necessario desinstalar a versao anterior antes de instalar uma atualizacao.
+
 ---
 
 ## Como funciona
@@ -26,18 +36,22 @@ Caso a lista branca esteja totalmente vazia, todas as chamadas recebidas serao b
 * Opcao para bloquear chamadas internacionais.
 * Bloqueio por DDD ou prefixos especificos.
 * Agendamento de Modo Noturno para bloqueio temporario de todas as chamadas.
+* Pausa temporaria da protecao por 1, 8 ou 24 horas, com retomada automatica.
 * Regra de bypass para chamadas de emergencia (190, 192, 193, 197, 112 e 911).
+* Lista de numeros bloqueados que prevalece sobre a lista de confianca (exceto emergencias liberadas).
 * Deteccao de chamadores frequentes (sinalizacao automatica apos 3 ou mais tentativas).
-* Historico local de chamadas interceptadas.
+* Historico local pesquisavel, com filtros por periodo e chamadas frequentes.
 * Exportacao do historico em formato CSV.
 
 ### Recursos de usabilidade
 
 * Importacao de contatos da agenda com um toque.
+* Backup e restauracao da lista de confianca em JSON, sem substituir contatos existentes.
 * Busca interna na lista branca.
 * Remocao de entradas por gesto de deslize.
 * Suporte a layouts responsivos para smartphones e tablets.
-* Tema escuro integrado.
+* Tema claro, escuro ou seguindo a configuracao do sistema.
+* Agendamento noturno com selecao de minutos e validacao do intervalo.
 * Interface desenvolvida em Material Design 3.
 
 ---
@@ -72,10 +86,10 @@ Para compilar o projeto a partir do codigo-fonte:
 3. Aguarde a sincronizacao das dependencias via Gradle.
 4. Execute a compilacao direta para o dispositivo target.
 
-Via linha de comando:
+Via linha de comando, com Gradle 8.9 instalado:
 
 ```bash
-./gradlew assembleDebug
+gradle assembleDebug
 ```
 
 O arquivo binario gerado estara disponivel no diretorio:
@@ -85,6 +99,7 @@ O arquivo binario gerado estara disponivel no diretorio:
 
 * Android Studio (versao estavel mais recente)
 * Java Development Kit (JDK) 17
+* Gradle 8.9
 * Android SDK Platform 35 (API level 35)
 
 ---

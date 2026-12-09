@@ -106,6 +106,14 @@
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPausarProtecao"
+                        style="@style/BotaoSecundario"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/spacing_md"
+                        android:text="@string/dash_pausar_protecao" />
+
                     <!-- Stats Row -->
                     <LinearLayout
                         android:layout_width="match_parent"

@@ -4,6 +4,7 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
+import androidx.appcompat.app.AppCompatDelegate
 import org.floatingskies.quiet.data.AppDatabase
 import org.floatingskies.quiet.util.PrefsManager
 
@@ -20,6 +21,7 @@ class App : Application() {
         super.onCreate()
         instance = this
         prefs = PrefsManager(this)
+        AppCompatDelegate.setDefaultNightMode(PrefsManager.modoNoturno(prefs.tema))
         criarCanaisNotificacao()
     }
 

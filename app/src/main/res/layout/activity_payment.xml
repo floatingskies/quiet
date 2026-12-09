@@ -157,7 +157,7 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- QR Code PIX -->
+            <!-- Doação PIX -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -174,15 +174,21 @@
                 android:textColor="@color/texto_secundario"
                 android:textSize="14sp" />
 
-            <ImageView
-                android:id="@+id/imgQrCode"
-                android:layout_width="240dp"
-                android:layout_height="240dp"
-                android:layout_gravity="center"
+            <Button
+                android:id="@+id/btnAbrirBanco"
+                style="@style/BotaoPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@color/white"
-                android:padding="8dp"
-                android:contentDescription="QR Code PIX" />
+                android:text="@string/pag_btn_abrir_banco" />
+
+            <Button
+                android:id="@+id/btnCopiarPix"
+                style="@style/BotaoSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/pag_btn_copiar_pix" />
 
             <TextView
                 android:id="@+id/txtChavePix"
@@ -190,7 +196,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:text="@string/pag_chave_pix"
-                android:textColor="@color/ciano"
+                android:textColor="@color/texto_primario"
                 android:textSize="14sp"
                 android:gravity="center"
                 android:fontFamily="monospace" />
@@ -238,20 +244,6 @@
                     android:textColor="@color/texto_primario"
                     android:textSize="16sp"
                     android:inputType="textEmailAddress" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:hint="@string/pag_comprovante"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edtComprovante"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/texto_primario"
-                    android:textSize="16sp" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView

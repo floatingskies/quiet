@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.Quiet.NightOverride" parent="Theme.Quiet">
-        <!-- Dark theme is default; this exists for future light mode support -->
-    </style>
+    <style name="Theme.Quiet.NightOverride" parent="Theme.Quiet" />
     <style name="Theme.BloqueadorBR.NightOverride" parent="Theme.BloqueadorBR" />
 </resources>

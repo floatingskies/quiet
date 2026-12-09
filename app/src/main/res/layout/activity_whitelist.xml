@@ -55,6 +55,41 @@
                 android:inputType="textFilter" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportarBackup"
+                style="@style/BotaoSecundario"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="@string/wl_backup_exportar"
+                android:textSize="@dimen/text_caption" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRestaurarBackup"
+                style="@style/BotaoSecundario"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="@string/wl_backup_restaurar"
+                android:textSize="@dimen/text_caption" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/spacing_sm"
+            android:text="@string/wl_backup_desc"
+            android:textColor="@color/texto_secundario"
+            android:textSize="@dimen/text_small" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler"
             android:layout_width="match_parent"
@@ -107,6 +142,6 @@
         android:layout_margin="20dp"
         android:src="@drawable/ic_add"
         app:backgroundTint="@color/ciano"
-        app:tint="@color/preto" />
+        app:tint="@color/primary_text" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

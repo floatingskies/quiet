@@ -2,6 +2,8 @@ package org.floatingskies.quiet.ui.blocked
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +31,8 @@ import java.util.Locale
 class BlockedCallsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityBlockedBinding
+    private var listaCompleta: List<BlockedCallEntity> = emptyList()
+    private var listaVisivel: List<BlockedCallEntity> = emptyList()
     private val adapter = BlockedAdapter(
         onDelete = { item -> confirmarExclusao(item) },
         onLongPress = { item -> confirmarExclusao(item) }
@@ -43,6 +47,13 @@ class BlockedCallsActivity : AppCompatActivity() {
 
         binding.recycler.layoutManager = LinearLayoutManager(this)
         binding.recycler.adapter = adapter
+        binding.edtPesquisa.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) =
+                filtrarLista()
+            override fun afterTextChanged(s: Editable?) = Unit
+        })
+        binding.chipGroupFiltro.setOnCheckedStateChangeListener { _, _ -> filtrarLista() }
 
         // Swipe to delete
         val swipeCallback = object : ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT) {
@@ -52,7 +63,7 @@ class BlockedCallsActivity : AppCompatActivity() {
                 val position = viewHolder.bindingAdapterPosition
                 val item = adapter.getItemAt(position) ?: return
                 confirmarExclusao(item) {
-                    adapter.remover(position)
+                    carregar()
                 }
             }
         }
@@ -85,17 +96,49 @@ class BlockedCallsActivity : AppCompatActivity() {
 
     private fun carregar() {
         lifecycleScope.launch {
-            val lista = withContext(Dispatchers.IO) {
+            listaCompleta = withContext(Dispatchers.IO) {
                 App.instance.database.blockedCallDao().listarTodos()
             }
-            if (lista.isEmpty()) {
-                binding.emptyState.visibility = View.VISIBLE
-                binding.recycler.visibility = View.GONE
-            } else {
-                binding.emptyState.visibility = View.GONE
-                binding.recycler.visibility = View.VISIBLE
-                adapter.submitList(lista)
+            filtrarLista()
+        }
+    }
+
+    private fun filtrarLista() {
+        val query = binding.edtPesquisa.text?.toString()?.trim().orEmpty()
+        val filtro = binding.chipGroupFiltro.checkedChipId
+        val buscaNumerica = query.filter(Char::isDigit)
+        val agora = System.currentTimeMillis()
+        val inicioHoje = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0)
+            set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0)
+            set(java.util.Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        val seteDiasAtras = agora - 7L * 24 * 60 * 60 * 1000
+
+        listaVisivel = listaCompleta.filter { chamada ->
+            val correspondeBusca = query.isBlank() ||
+                chamada.telefoneOriginal.contains(query, ignoreCase = true) ||
+                (buscaNumerica.isNotEmpty() && chamada.telefone.contains(buscaNumerica))
+            val correspondeFiltro = when (filtro) {
+                R.id.chipHoje -> chamada.dataHora >= inicioHoje
+                R.id.chipSeteDias -> chamada.dataHora >= seteDiasAtras
+                R.id.chipFrequentes -> chamada.vezes >= 3
+                else -> true
             }
+            correspondeBusca && correspondeFiltro
+        }
+
+        adapter.submitList(listaVisivel)
+        val semResultados = listaVisivel.isEmpty()
+        binding.emptyState.visibility = if (semResultados) View.VISIBLE else View.GONE
+        binding.recycler.visibility = if (semResultados) View.GONE else View.VISIBLE
+        if (semResultados && listaCompleta.isNotEmpty()) {
+            binding.txtEmptyTitle.setText(R.string.bl_sem_resultados_titulo)
+            binding.txtEmptyMessage.setText(R.string.bl_sem_resultados_desc)
+        } else {
+            binding.txtEmptyTitle.setText(R.string.bl_vazia_titulo)
+            binding.txtEmptyMessage.text = getString(R.string.bl_vazia)
         }
     }
 
@@ -123,9 +166,7 @@ class BlockedCallsActivity : AppCompatActivity() {
 
     private fun exportarCsv() {
         lifecycleScope.launch {
-            val lista = withContext(Dispatchers.IO) {
-                App.instance.database.blockedCallDao().listarTodos()
-            }
+            val lista = listaVisivel
             if (lista.isEmpty()) {
                 MaterialAlertDialogBuilder(this@BlockedCallsActivity)
                     .setMessage(R.string.bl_vazia_exportar)

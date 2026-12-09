@@ -3,6 +3,41 @@
     <!-- ===== App ===== -->
     <string name="app_name">Quiet</string>
 
+    <!-- ===== Ativação ===== -->
+    <string name="titulo_ativacao">Ativar o Quiet</string>
+    <string name="at_intro">Cole abaixo o código de ativação recebido.</string>
+    <string name="at_dica">O código pode ser colado com ou sem quebras de linha.</string>
+    <string name="at_formato">Formato: código de ativação do Quiet</string>
+    <string name="at_codigo">Código de ativação</string>
+    <string name="at_btn_colar">Colar código</string>
+    <string name="at_btn_ativar">Validar código</string>
+    <string name="at_ja_ativado">Este dispositivo já está ativado.</string>
+    <string name="at_sucesso">Código validado. Quiet ativado!</string>
+    <string name="at_erro_invalido">Código inválido. Confira o código e tente novamente.</string>
+
+    <!-- ===== Doação opcional ===== -->
+    <string name="titulo_pagamento">Apoie o Quiet</string>
+    <string name="pag_valor">Doação opcional: R$ 4,99</string>
+    <string name="pag_msg_doacao">Sua contribuição ajuda a manter o desenvolvimento do Quiet. A doação é opcional.</string>
+    <string name="pag_beneficio1">Uso gratuito, sem assinatura</string>
+    <string name="pag_beneficio2">Sem anúncios</string>
+    <string name="pag_beneficio3">Sem rastreamento de atividade</string>
+    <string name="pag_beneficio4">Lista de contatos e histórico armazenados localmente</string>
+    <string name="pag_como_pagar">Como fazer uma doação via PIX</string>
+    <string name="pag_passo1">Abra seu banco ou copie o código PIX abaixo. A doação é opcional.</string>
+    <string name="pag_passo2">Antes de pagar, confira o nome do destinatário e o valor no app do banco.</string>
+    <string name="pag_passo3">Se preferir, copie o código PIX e use a opção “PIX Copia e Cola”.</string>
+    <string name="pag_passo4">O Quiet não recebe informações nem confirma pagamentos automaticamente.</string>
+    <string name="pag_passo5">A ativação exige um código válido; uma doação, por si só, não ativa o aplicativo.</string>
+    <string name="pag_chave_pix">Chave PIX: +55 69 9934-2713</string>
+    <string name="pag_email">Seu e-mail (salvo neste aparelho)</string>
+    <string name="pag_btn_abrir_banco">Abrir app do banco — R$ 4,99</string>
+    <string name="pag_btn_copiar_pix">Copiar código PIX</string>
+    <string name="pag_aviso">Confira o destinatário e o valor antes de confirmar qualquer pagamento.</string>
+    <string name="pag_btn_confirmar">Continuar para ativação</string>
+    <string name="pag_erro_email">Informe um endereço de e-mail válido.</string>
+    <string name="pag_sucesso">E-mail salvo. O Quiet não confirma pagamentos; a ativação exige um código válido.</string>
+
     <!-- ===== Onboarding ===== -->
     <string name="onb_titulo">Proteção contra golpes de ligação</string>
     <string name="onb_subtitulo">Bloqueia tudo que não está na sua lista de confiança. Silencioso, sem chamada perdida, sem notificação.</string>
@@ -29,6 +64,14 @@
     <string name="dash_status_inativo">Proteção DESATIVADA</string>
     <string name="dash_status_bloqueando">Apenas números da sua lista podem te ligar</string>
     <string name="dash_status_livre">Qualquer número pode te ligar</string>
+    <string name="dash_status_pausado">Proteção pausada temporariamente</string>
+    <string name="dash_status_pausado_ate">Retoma automaticamente às %1$s</string>
+    <string name="dash_pausar_protecao">Pausar proteção temporariamente</string>
+    <string name="dash_retomar_protecao">Retomar proteção agora</string>
+    <string name="dash_pausa_titulo">Pausar proteção por</string>
+    <string name="dash_pausa_1h">1 hora</string>
+    <string name="dash_pausa_8h">8 horas</string>
+    <string name="dash_pausa_24h">24 horas</string>
     <string name="dash_card_whitelist_titulo">Minha lista de confiança</string>
     <string name="dash_card_whitelist_desc">Números autorizados a ligar para você</string>
     <string name="dash_card_blocked_titulo">Chamadas bloqueadas</string>
@@ -63,9 +106,17 @@
     <string name="wl_importar_todos_ok">Contatos importados com sucesso!</string>
     <string name="wl_pesquisar">Pesquisar na lista…</string>
     <string name="wl_vazio_filtro">Nenhum contato encontrado</string>
+    <string name="wl_backup_exportar">Exportar backup</string>
+    <string name="wl_backup_restaurar">Restaurar backup</string>
+    <string name="wl_backup_desc">Backup em JSON. Restaurar mescla os contatos existentes; duplicados são ignorados.</string>
+    <string name="wl_backup_nome">quiet-contatos.json</string>
+    <string name="wl_backup_exportado">Backup exportado com sucesso.</string>
+    <string name="wl_backup_restaurado">Backup restaurado: %1$d contato(s) adicionado(s), %2$d duplicado(s) ignorado(s).</string>
+    <string name="wl_backup_invalido">O arquivo não é um backup válido do Quiet. Nenhum contato foi alterado.</string>
 
     <!-- ===== Chamadas bloqueadas ===== -->
     <string name="titulo_bloqueadas">Chamadas bloqueadas</string>
+    <string name="bl_vazia_titulo">Nenhuma chamada bloqueada</string>
     <string name="bl_vazia">Nenhuma chamada foi bloqueada ainda. Está funcionando! 🛡️</string>
     <string name="bl_vezes">Bloqueada %1$d vez(es)</string>
     <string name="bl_btn_limpar">Limpar histórico</string>
@@ -77,9 +128,25 @@
     <string name="bl_vazia_exportar">Nenhuma chamada bloqueada para exportar</string>
     <string name="bl_scammer_badge">⚠ Golpista frequente</string>
     <string name="bl_exportado_sucesso">Exportado com sucesso!</string>
+    <string name="bl_btn_limpar_curto">Limpar</string>
+    <string name="bl_btn_exportar_curto">Exportar CSV</string>
+    <string name="bl_pesquisar">Buscar número</string>
+    <string name="bl_filtro_tudo">Tudo</string>
+    <string name="bl_filtro_hoje">Hoje</string>
+    <string name="bl_filtro_sete_dias">7 dias</string>
+    <string name="bl_filtro_frequentes">Frequentes</string>
+    <string name="bl_exportar_filtro_desc">A exportação inclui somente os resultados visíveis.</string>
+    <string name="bl_sem_resultados_titulo">Nenhuma chamada encontrada</string>
+    <string name="bl_sem_resultados_desc">Tente outro número ou altere o filtro selecionado.</string>
 
     <!-- ===== Configurações ===== -->
     <string name="titulo_config">Configurações</string>
+    <string name="cfg_aparencia">APARÊNCIA</string>
+    <string name="cfg_tema">Tema do aplicativo</string>
+    <string name="cfg_tema_sistema">Seguir o sistema</string>
+    <string name="cfg_tema_claro">Claro</string>
+    <string name="cfg_tema_escuro">Escuro</string>
+    <string name="cfg_tema_dialogo">Escolha o tema</string>
     <string name="cfg_protecao">Proteção ativa</string>
     <string name="cfg_protecao_desc">Quando desligada, todas as chamadas são recebidas normalmente</string>
     <string name="cfg_ocultos">Bloquear números ocultos</string>
@@ -97,6 +164,16 @@
     <string name="cfg_prefixo_mensagem">Digite os DDDs separados por vírgula. Chamadas desses DDDs serão bloqueadas automaticamente.</string>
     <string name="cfg_prefixo_nenhum">Nenhum DDD bloqueado</string>
     <string name="cfg_prefixo_ativo">DDDs bloqueados: %1$s</string>
+    <string name="cfg_prefixo_invalido">Use DDDs com dois dígitos, separados por vírgula.</string>
+    <string name="cfg_numeros_bloqueados">Números sempre bloqueados</string>
+    <string name="cfg_numeros_bloqueados_vazio">Nenhum número definido</string>
+    <string name="cfg_numeros_bloqueados_ativo">%1$d número(s) — prevalece sobre contatos confiáveis</string>
+    <string name="cfg_numeros_bloqueados_titulo">Bloquear números específicos</string>
+    <string name="cfg_numeros_bloqueados_mensagem">Digite números com DDD separados por vírgula. Esses números serão bloqueados mesmo se estiverem na lista de confiança. Números de emergência continuam liberados quando o desvio de emergência está ativo.</string>
+    <string name="cfg_numeros_bloqueados_invalido">Informe números válidos com DDD, separados por vírgula.</string>
+    <string name="cfg_horario_inicio">Escolha o início do horário noturno</string>
+    <string name="cfg_horario_fim">Escolha o fim do horário noturno</string>
+    <string name="cfg_horario_intervalo">O horário inicial e final não podem ser iguais.</string>
     <string name="cfg_sobre">Sobre o app</string>
     <string name="cfg_versao">Versão 26.07 — Security Guarawolf</string>
     <string name="cfg_legal">Aviso legal: este app é uma ferramenta de proteção. Não substitui denúncia formal à Anatel/Polícia.</string>

@@ -56,30 +56,92 @@
                     <Button
                         android:id="@+id/btnLimpar"
                         style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="@dimen/touch_target_min"
+                        android:layout_weight="1"
                         android:minHeight="@dimen/touch_target_min"
-                        android:text="@string/bl_btn_limpar"
+                        android:text="@string/bl_btn_limpar_curto"
                         android:textColor="@color/vermelho"
                         android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
 
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1" />
-
                     <Button
                         android:id="@+id/btnExportar"
                         style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="@dimen/touch_target_min"
+                        android:layout_weight="1"
                         android:minHeight="@dimen/touch_target_min"
-                        android:text="@string/bl_btn_exportar"
+                        android:text="@string/bl_btn_exportar_curto"
                         android:textColor="@color/ciano"
                         android:textSize="@dimen/text_caption"
                         android:textStyle="bold" />
                 </LinearLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_xs"
+                    android:hint="@string/bl_pesquisar"
+                    app:boxBackgroundColor="@color/bg_card"
+                    app:boxStrokeColor="@color/cinza_medio"
+                    app:startIconDrawable="@android:drawable/ic_menu_search"
+                    app:startIconTint="@color/cinza_claro"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtPesquisa"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textFilter"
+                        android:textColor="@color/texto_primario"
+                        android:textSize="@dimen/text_caption" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupFiltro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm"
+                    app:singleSelection="true"
+                    app:selectionRequired="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipTudo"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/bl_filtro_tudo" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipHoje"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bl_filtro_hoje" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipSeteDias"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bl_filtro_sete_dias" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipFrequentes"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/bl_filtro_frequentes" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_sm"
+                    android:text="@string/bl_exportar_filtro_desc"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/text_small" />
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recycler"
@@ -109,15 +171,17 @@
                         android:contentDescription="@string/bl_vazia" />
 
                     <TextView
+                        android:id="@+id/txtEmptyTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_xl"
-                        android:text="Nenhuma chamada bloqueada"
+                        android:text="@string/bl_vazia_titulo"
                         android:textColor="@color/verde"
                         android:textSize="@dimen/text_subtitle"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/txtEmptyMessage"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_md"

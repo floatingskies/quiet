@@ -2,6 +2,7 @@ package org.floatingskies.quiet
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
@@ -12,6 +13,10 @@ import org.floatingskies.quiet.databinding.ActivityMainBinding
 import org.floatingskies.quiet.ui.blocked.BlockedCallsActivity
 import org.floatingskies.quiet.ui.settings.SettingsActivity
 import org.floatingskies.quiet.ui.whitelist.WhitelistActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -64,12 +69,27 @@ class MainActivity : AppCompatActivity() {
 
     private fun atualizarCardStatus() {
         val prefs = App.instance.prefs
-        if (prefs.protecaoAtiva) {
+        val agora = System.currentTimeMillis()
+        val pausada = prefs.protecaoPausadaAte > agora
+        binding.btnPausarProtecao.visibility =
+            if (prefs.protecaoAtiva || pausada) View.VISIBLE else View.GONE
+
+        if (pausada) {
+            binding.cardStatus.setCardBackgroundColor(ContextCompat.getColor(this, R.color.bg_card_destaque))
+            binding.cardStatus.strokeColor = ContextCompat.getColor(this, R.color.amarelo)
+            binding.txtStatus.text = getString(R.string.dash_status_pausado)
+            binding.txtStatus.setTextColor(ContextCompat.getColor(this, R.color.amarelo))
+            val horarioRetorno = SimpleDateFormat("HH:mm", Locale.getDefault())
+                .format(Date(prefs.protecaoPausadaAte))
+            binding.txtStatusDesc.text = getString(R.string.dash_status_pausado_ate, horarioRetorno)
+            binding.btnPausarProtecao.setText(R.string.dash_retomar_protecao)
+        } else if (prefs.protecaoAtiva) {
             binding.cardStatus.setCardBackgroundColor(ContextCompat.getColor(this, R.color.ativo_verde))
             binding.cardStatus.strokeColor = ContextCompat.getColor(this, R.color.ativo_verde_borda)
             binding.txtStatus.text = getString(R.string.dash_status_ativo)
             binding.txtStatus.setTextColor(ContextCompat.getColor(this, R.color.verde))
             binding.txtStatusDesc.text = getString(R.string.dash_status_bloqueando)
+            binding.btnPausarProtecao.setText(R.string.dash_pausar_protecao)
         } else {
             binding.cardStatus.setCardBackgroundColor(ContextCompat.getColor(this, R.color.inativo_vermelho))
             binding.cardStatus.strokeColor = ContextCompat.getColor(this, R.color.inativo_vermelho_borda)
@@ -88,6 +108,28 @@ class MainActivity : AppCompatActivity() {
         }
         binding.cardConfig.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        binding.btnPausarProtecao.setOnClickListener {
+            val prefs = App.instance.prefs
+            if (prefs.protecaoPausadaAte > System.currentTimeMillis()) {
+                prefs.protecaoAtiva = true
+                atualizarStatus()
+            } else {
+                val opcoes = arrayOf(
+                    getString(R.string.dash_pausa_1h),
+                    getString(R.string.dash_pausa_8h),
+                    getString(R.string.dash_pausa_24h)
+                )
+                val duracoes = longArrayOf(60L, 8 * 60L, 24 * 60L)
+                MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.dash_pausa_titulo)
+                    .setItems(opcoes) { _, escolha ->
+                        prefs.pausarProtecaoPor(duracoes[escolha] * 60_000L)
+                        atualizarStatus()
+                    }
+                    .setNegativeButton(R.string.cancelar, null)
+                    .show()
+            }
         }
     }
 }
